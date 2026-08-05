@@ -13,7 +13,7 @@ from app.services.payments import PaymentService
 router = APIRouter(prefix="/payments", tags=["payments"])
 
 
-@router.post("", response_model=PaymentCreateResponse, status_code=status.HTTP_201_CREATED)
+@router.post("", response_model=PaymentCreateResponse, status_code=status.HTTP_202_ACCEPTED)
 async def create_payment(
         payload: PaymentCreate,
         response: Response,

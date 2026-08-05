@@ -47,7 +47,7 @@ class PaymentService:
             currency=data.currency,
             description=data.description,
             payment_metadata=data.metadata,
-            web_hook_url=str(data.webhook_url),
+            web_hook_url=str(data.web_hook_url),
             idempotency_key=idempotency_key,
             status=PaymentStatus.pending,
         )

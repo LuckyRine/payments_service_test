@@ -21,5 +21,9 @@ class Settings(BaseSettings):
     process_max_seconds: int = 5
     process_failure_rate: float = 0.10
 
+    # rabbit
+    payments_new_queue_name: str = "payments.new"
+
+
 
 settings = Settings()
