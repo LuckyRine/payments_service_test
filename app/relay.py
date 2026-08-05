@@ -32,8 +32,8 @@ async def publish_batch() -> int:
 
             for row in rows:
                 await broker.publish(row.payload, queue=row.topic, persist=True)
-                row.status = OutboxStatus.processing
-                row.sent_at = datetime.now(timezone.utc)
+                row.status = OutboxStatus.processed
+                row.updated_at = datetime.now(timezone.utc)
                 published += 1
         # commit all batch
 
