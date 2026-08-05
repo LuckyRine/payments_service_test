@@ -1,17 +1,13 @@
 import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, Header, Response
+from fastapi import status
 
-from app.api.deps import get_payment_service, require_api_key
-from app.models.payment import Payment
-
+from app.api.deps import get_payment_service
 from app.schemas.payment import PaymentCreate, PaymentCreateResponse, PaymentDetails
-from fastapi import status, Query
-
 from app.services.payments import PaymentService
 
 router = APIRouter(prefix="/payments", tags=["payments"])
-
 
 @router.post("", response_model=PaymentCreateResponse, status_code=status.HTTP_202_ACCEPTED)
 async def create_payment(

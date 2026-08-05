@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     # webhook
     webhook_max_retries: int = 3
     webhook_timeout: float = 10.0
+    webhook_backoff_base: float = 0.5
 
     # processing emulation
     process_min_seconds: int = 2
@@ -23,7 +24,8 @@ class Settings(BaseSettings):
 
     # rabbit
     payments_new_queue_name: str = "payments.new"
-
+    payments_dlq_queue_name: str = "payments.dlq"
+    payments_retry_queue_name: str = "payments.retry"
 
 
 settings = Settings()

@@ -3,8 +3,7 @@ import uuid
 from datetime import datetime
 
 from sqlalchemy import text, String, Enum, DateTime, func
-from sqlalchemy.orm import Mapped
-from sqlalchemy.testing.schema import mapped_column
+from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.dialects.postgresql import UUID, JSONB
 
 from app.core.db import Base

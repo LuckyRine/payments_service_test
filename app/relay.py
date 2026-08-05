@@ -49,15 +49,15 @@ async def run():
     for sig in (signal.SIGINT, signal.SIGTERM):
         loop.add_signal_handler(sig, stop.set)
 
-    log.info("Relay started")
+    log.info("run started")
     try:
         while not stop.is_set():
             try:
                 n = await publish_batch()
                 if n:
-                    log.info(f"Relay Published {n} messages")
+                    log.info(f"published {n} messages")
             except Exception as e:
-                log.exception("Relay Batch Publish Error (%s)", e)
+                log.exception("batch publish error (%s)", e)
 
             # gracefully exit wait poll timeout or SIGTERM
             try:
@@ -66,8 +66,7 @@ async def run():
                 pass
     finally:
         await broker.stop()
-        log.info("Relay stopped")
+        log.info("run stopped")
 
 
-if __name__ == "__main__":
-    asyncio.run(run())
+asyncio.run(run())

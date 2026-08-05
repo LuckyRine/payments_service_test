@@ -4,10 +4,10 @@ from fastapi import Depends, HTTPException, status
 from fastapi.security import APIKeyHeader
 
 from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.core.db import get_session
 from app.services.payments import PaymentService
 from app.core.uow import UnitOfWork
-
 from app.core.config import settings
 
 _api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)

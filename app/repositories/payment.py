@@ -1,11 +1,9 @@
 from uuid import UUID
 
 from sqlalchemy import select
-from sqlalchemy.orm import selectinload
 
 from app.models.payment import Payment
 from app.repositories.base import BaseRepository
-
 
 
 class PaymentRepository(BaseRepository[Payment]):

@@ -7,7 +7,6 @@ from sqlalchemy import func, select
 ModelT = TypeVar('ModelT')
 
 
-
 class BaseRepository(Generic[ModelT]):
     model: type[ModelT]
 
