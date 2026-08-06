@@ -52,9 +52,9 @@ container migrate - применение миграций при запуске
 git clone https://github.com/LuckyRine/payments_service_test.git  
 cp .env.example .env  
 (в .env заменить API_KEY)  
-uv lock 
-docker compose up --build
-uv sync # для локальной разработки
+uv lock  
+docker compose up --build  
+uv sync # для локальной разработки  
 
 ## API
 Swagger UI  http://localhost:8000/docs  
