@@ -39,7 +39,6 @@ async def publish_batch() -> int:
 
     return published
 
-
 async def run():
     await broker.connect()
     await broker.declare_queue(payments_new) # for case: relay starts before consumer
@@ -67,6 +66,5 @@ async def run():
     finally:
         await broker.stop()
         log.info("run stopped")
-
 
 asyncio.run(run())

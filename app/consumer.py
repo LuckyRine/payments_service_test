@@ -130,7 +130,7 @@ async def declare_topology() -> None:
 @broker.subscriber(payments_new)
 async def handle_payment(body: dict, message: RabbitMessage) -> None:
     payment_id = body["payment_id"]
-
+    log.debug("handle_payment start payment %s", payment_id)
     async with async_session_factory() as session:
         try:
             payment = await process_payment(session, payment_id)
@@ -142,3 +142,4 @@ async def handle_payment(body: dict, message: RabbitMessage) -> None:
             await session.commit()
         except Exception as e:
             await schedule_retry_or_dlq(body, message, reason=str(e))
+    log.debug("handle_payment stop payment %s", payment_id)
